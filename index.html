@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나만의 관심종목 대시보드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-root">
+<div class="page">
+
+  <header class="topbar">
+    <p class="topbar__date" id="todayDate"></p>
+    <h1 class="topbar__greeting" id="greeting"></h1>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel--pink" aria-label="관심종목">
+      <div class="panel__header">
+        <h2>관심종목</h2>
+        <span class="panel__badge" id="watchlistCount">0</span>
+      </div>
+      <form id="watchlistForm" class="inline-form">
+        <input id="stockNameInput" placeholder="종목명" required autofocus>
+        <input id="stockTickerInput" placeholder="종목코드 (선택)" style="flex:0.6">
+        <button type="submit">추가</button>
+      </form>
+      <ul class="card-list" id="watchlistList"></ul>
+      <p class="empty-state" id="watchlistEmpty" hidden>아직 등록된 종목이 없어요.</p>
+    </section>
+
+    <section>
+      <div class="panel panel--lavender" aria-label="메모">
+        <div class="panel__header"><h2>메모</h2></div>
+        <textarea id="notesTextarea" placeholder="오늘 메모를 남겨보세요"></textarea>
+        <p class="panel__hint" id="notesSavedIndicator"></p>
+      </div>
+
+      <div class="panel panel--peach" aria-label="오늘의 체크리스트">
+        <div class="panel__header">
+          <h2>오늘의 체크리스트</h2>
+          <span class="panel__badge" id="checklistProgress">0/0 완료</span>
+        </div>
+        <form id="checklistForm" class="inline-form">
+          <input id="checklistInput" placeholder="할 일 추가" required>
+          <button type="submit">추가</button>
+        </form>
+        <ul class="checklist-list" id="checklistList"></ul>
+      </div>
+    </section>
+  </main>
+
+</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
